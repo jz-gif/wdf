@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS · 语音问答与 UE 联动</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <div class="brand-title">NEXUS</div>
+          <div class="brand-sub">Voice Agent × Unreal Engine Bridge</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="bridgeStatus" class="status-chip">桥接: 连接中…</span>
+        <span id="wsStatus" class="status-chip status-chip--muted">语音: 未连接</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- =================== Robot Control Module =================== -->
+      <section class="card card--robot">
+        <div class="card-head">
+          <h2>Robot Control Module</h2>
+          <span class="tag">UE Bridge</span>
+        </div>
+
+        <div class="robot-status">
+          <div
+            id="robotIndicator"
+            class="robot-indicator robot-indicator--visible"
+          >
+            <div class="robot-core"></div>
+          </div>
+          <div class="robot-meta">
+            <div class="robot-meta-row">
+              <span class="meta-label">可见性</span>
+              <span id="robotVisible" class="meta-value">—</span>
+            </div>
+            <div class="robot-meta-row">
+              <span class="meta-label">最近动作</span>
+              <span id="robotLastAction" class="meta-value">—</span>
+            </div>
+            <div class="robot-meta-row">
+              <span class="meta-label">来源</span>
+              <span id="robotLastSource" class="meta-value">—</span>
+            </div>
+            <div class="robot-meta-row">
+              <span class="meta-label">消息</span>
+              <span id="robotLastMessage" class="meta-value">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--primary" data-action="show">显示</button>
+          <button class="btn" data-action="hide">隐藏</button>
+          <button class="btn btn--ghost" data-action="toggle">切换</button>
+        </div>
+
+        <div class="log-head">
+          <h3>Event Log</h3>
+          <button id="refreshLogsBtn" class="btn btn--mini">刷新</button>
+        </div>
+        <ul id="logList" class="log-list">
+          <li class="log-empty">暂无事件</li>
+        </ul>
+      </section>
+
+      <!-- =================== Voice Agent Module =================== -->
+      <section class="card card--voice">
+        <div class="card-head">
+          <h2>Voice Agent</h2>
+          <label class="switch">
+            <input id="captionToggle" type="checkbox" checked />
+            <span>字幕</span>
+          </label>
+        </div>
+
+        <div class="voice-avatar">
+          <div id="voiceOrb" class="voice-orb voice-orb--idle">
+            <div class="voice-orb-ring"></div>
+            <div class="voice-orb-core"></div>
+          </div>
+          <div id="voiceStateText" class="voice-state-text">未连接</div>
+        </div>
+
+        <div class="voice-transcript">
+          <div class="transcript-block">
+            <div class="transcript-label">你说</div>
+            <div id="asrText" class="transcript-text">—</div>
+          </div>
+          <div class="transcript-block transcript-block--ai">
+            <div class="transcript-label">AI 回答</div>
+            <div id="llmText" class="transcript-text">—</div>
+          </div>
+        </div>
+
+        <div class="voice-controls">
+          <button id="micBtn" class="btn-mic" title="开始 / 结束通话">
+            <span class="btn-mic-icon"></span>
+          </button>
+          <button id="hangupBtn" class="btn btn--ghost" disabled>挂断</button>
+          <button id="interruptBtn" class="btn btn--mini" disabled>打断</button>
+        </div>
+
+        <details class="voice-fallback">
+          <summary>手动提问 (兜底)</summary>
+          <form id="queryForm" class="query-form">
+            <input
+              id="queryInput"
+              class="input"
+              type="text"
+              placeholder="例如: 显示机器人"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn--primary">发送</button>
+          </form>
+          <div id="queryAnswer" class="query-answer"></div>
+        </details>
+      </section>
+
+      <!-- =================== UE Event Status =================== -->
+      <section class="card card--ue">
+        <div class="card-head">
+          <h2>UE Event Status</h2>
+          <span class="tag tag--accent">实时</span>
+        </div>
+        <div id="ueEventList" class="ue-event-list">
+          <div class="ue-empty">尚未触发 UE 事件</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
